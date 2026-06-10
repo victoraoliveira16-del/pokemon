@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minha Pokédex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <svg class="pokeball-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="white" stroke="#222" stroke-width="4" />
+                <path d="M2 50 Q2 2 50 2 Q98 2 98 50" fill="#E3350D" />
+                <rect x="2" y="46" width="96" height="8" fill="#222" />
+                <circle cx="50" cy="50" r="14" fill="white" stroke="#222" stroke-width="4" />
+                <circle class="pokeball-led" cx="50" cy="50" r="7" fill="#FF3333" />
+            </svg>
+            <div>
+                <h1>Minha <span>Pokédex</span></h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-zone">
+        <span class="search-label">▶ buscar pokémon</span>
+        <div class="search-row">
+            <div class="search-wrapper">
+                <input id="searchInput" type="text" placeholder="Nome ou número... ex: pikachu, 25" autocomplete="off" />
+                <div id="autocomplete-list" class="autocomplete-items"></div>
+            </div>
+            <button id="searchBtn">CAPTURAR</button>
+        </div>
+        <p class="hint">Adicione até <span>5 pokémons</span> na sua equipe. Pressione Enter ou clique em capturar.</p>
+    </div>
+
+    <div class="counter-bar">
+        <span class="counter-text" id="counterText">equipe: 0 / 5</span>
+        <div class="slots" id="slots">
+            <div class="slot" id="s1"></div>
+            <div class="slot" id="s2"></div>
+            <div class="slot" id="s3"></div>
+            <div class="slot" id="s4"></div>
+            <div class="slot" id="s5"></div>
+        </div>
+    </div>
+
+    <div id="feedback"></div>
+
+    <div class="team-section">
+        <div class="section-title">minha equipe</div>
+        <div class="team-grid" id="teamGrid">
+            <div class="empty-state">
+                <div class="empty-icon">⬤</div>
+                <div class="empty-text">sua equipe está vazia<br>capture seu primeiro pokémon!</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="library-section">
+        <div class="section-title">biblioteca pokémon</div>
+        
+        <!-- Filtros de Geração -->
+        <div class="filters-container" id="filtersContainer">
+            <button class="filter-btn active" data-gen="all">tudo</button>
+            <button class="filter-btn" data-gen="1">g1</button>
+            <button class="filter-btn" data-gen="2">g2</button>
+            <button class="filter-btn" data-gen="3">g3</button>
+            <button class="filter-btn" data-gen="4">g4</button>
+            <button class="filter-btn" data-gen="5">g5</button>
+            <button class="filter-btn" data-gen="6">g6</button>
+            <button class="filter-btn" data-gen="7">g7</button>
+            <button class="filter-btn" data-gen="8">g8</button>
+            <button class="filter-btn" data-gen="9">g9</button>
+        </div>
+
+        <div class="library-search-row">
+            <input id="librarySearch" type="text" placeholder="Filtrar biblioteca por nome ou ID..." autocomplete="off" />
+        </div>
+
+        <!-- Grade da Biblioteca -->
+        <div class="library-grid" id="libraryGrid"></div>
+        
+        <!-- Botão Carregar Mais -->
+        <div class="load-more-container">
+            <button id="loadMoreBtn">CARREGAR MAIS</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
